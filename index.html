@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07152f">
+  <title>Mis 15</title>
+  <meta name="description" content="Te invito a compartir conmigo una noche mágica e inolvidable.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_AR">
+  <meta property="og:title" content="Mis 15 | Una noche para recordar">
+  <meta property="og:description" content="Hay momentos que merecen ser soñados. Acompañame a celebrar mis quince años.">
+  <meta property="og:image" content="images/preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="ambient" aria-hidden="true"><div class="ambient__glow"></div><div id="stars"></div></div>
+  <header class="topbar">
+    <a class="monogram" href="#inicio" aria-label="Volver al inicio">15<span>✦</span></a>
+    <button class="music-toggle" id="musicToggle" type="button" aria-label="Reproducir música">
+      <span class="music-icon">♫</span><span id="musicLabel">Música</span>
+    </button>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="hero__ornament hero__ornament--left" aria-hidden="true"></div>
+      <div class="hero__ornament hero__ornament--right" aria-hidden="true"></div>
+      <div class="hero__content">
+        <p class="eyebrow reveal">UNA NOCHE · UN SUEÑO · MIS QUINCE</p>
+        <div class="hero__portrait-wrap reveal">
+          <div class="hero__portrait-frame">
+            <img id="coverPhoto" src="images/portada.jpg" alt="Retrato de la quinceañera" onerror="this.style.display='none';this.parentElement.classList.add('photo-placeholder')">
+            <span class="portrait-placeholder">TU<br>FOTO</span>
+          </div>
+          <span class="orbit orbit--one"></span><span class="orbit orbit--two"></span>
+        </div>
+        <p class="hero__pretitle reveal">Con mucha ilusión te invito a celebrar</p>
+        <div class="hero__number reveal" aria-label="15 años">15</div>
+        <h1 class="hero__name reveal" id="heroName">Nombre de la quinceañera</h1>
+        <p class="hero__date reveal" id="heroDate">SÁBADO · 01 DE ENERO · 2027</p>
+        <p class="hero__message reveal">Hay momentos que merecen ser soñados...<br>y este es uno de ellos.<br><br>Te invito a compartir conmigo<br>una noche mágica e inolvidable.</p>
+        <div class="hero__scroll">DESLIZÁ PARA DESCUBRIR <span></span></div>
+      </div>
+    </section>
+
+    <section class="intro section" id="bienvenida">
+      <div class="section-kicker reveal">CON EL CORAZÓN</div>
+      <h2 class="section-title reveal">Una noche que<br><em>quiero compartir</em></h2>
+      <p class="intro__copy reveal">Quince años de sueños, aprendizajes y momentos inolvidables. Me encantaría que formes parte de esta noche tan especial y que juntos creemos recuerdos para toda la vida.</p>
+      <div class="ornamental-line reveal"><span>✧</span></div>
+    </section>
+
+    <section class="gallery section">
+      <div class="section-kicker reveal">MIS RECUERDOS FAVORITOS</div>
+      <h2 class="section-title reveal">Un poquito <em>de mí</em></h2>
+      <p class="section-subtitle reveal">Cada imagen guarda una historia. Gracias por ser parte de la mía.</p>
+      <div class="gallery-shell reveal">
+        <button class="gallery-arrow gallery-arrow--prev" id="prevPhoto" aria-label="Foto anterior">‹</button>
+        <div class="gallery-viewport" id="galleryViewport">
+          <div class="gallery-track" id="galleryTrack"></div>
+        </div>
+        <button class="gallery-arrow gallery-arrow--next" id="nextPhoto" aria-label="Foto siguiente">›</button>
+      </div>
+      <div class="gallery-dots" id="galleryDots" aria-label="Elegir fotografía"></div>
+      <p class="gallery-hint">DESLIZÁ PARA VER MÁS <span>↔</span></p>
+    </section>
+
+    <section class="details section" id="evento">
+      <div class="section-kicker reveal">AGENDÁ LA FECHA</div>
+      <h2 class="section-title reveal">La celebración</h2>
+      <div class="details-card reveal">
+        <div class="details-card__top"><span>✦</span><span>15 AÑOS</span><span>✦</span></div>
+        <div class="detail-row"><span class="detail-icon">✧</span><div><small>FECHA</small><strong id="eventDate">01 de enero de 2027</strong></div></div>
+        <div class="detail-row"><span class="detail-icon">◷</span><div><small>HORARIO</small><strong id="eventTime">21:00 hs</strong></div></div>
+        <div class="detail-row"><span class="detail-icon">⌖</span><div><small>LUGAR</small><strong id="eventVenue">Nombre del salón</strong><p id="eventAddress">Dirección del evento</p></div></div>
+        <div class="detail-row"><span class="detail-icon">♢</span><div><small>MODALIDAD DE VESTIMENTA</small><strong id="eventDress">Elegante</strong></div></div>
+        <a class="button button--outline" id="mapsLink" href="#" target="_blank" rel="noopener">Cómo llegar <span>↗</span></a>
+      </div>
+    </section>
+
+    <section class="countdown-section section">
+      <div class="section-kicker reveal">LA CUENTA REGRESIVA COMENZÓ</div>
+      <h2 class="section-title reveal">Falta muy <em>poquito</em></h2>
+      <div class="countdown reveal" aria-live="off">
+        <div class="count-unit"><strong id="days">000</strong><span>DÍAS</span></div><i></i>
+        <div class="count-unit"><strong id="hours">00</strong><span>HORAS</span></div><i></i>
+        <div class="count-unit"><strong id="minutes">00</strong><span>MINUTOS</span></div><i></i>
+        <div class="count-unit"><strong id="seconds">00</strong><span>SEGUNDOS</span></div>
+      </div>
+    </section>
+
+    <section class="dress section">
+      <div class="section-kicker reveal">UNA PALETA PARA BRILLAR</div>
+      <h2 class="section-title reveal">Colores <em> sugeridos</em></h2>
+      <p class="section-subtitle reveal">Te proponemos esta paleta para acompañar la magia de la noche.</p>
+      <div class="palette" id="palette"></div>
+      <div class="reserved reveal">
+        <div class="reserved__swatch" id="reservedSwatch"></div>
+        <div><span class="reserved__label">COLOR RESERVADO</span><h3>Un color especial para una noche especial.</h3><p>Este tono está reservado exclusivamente para la cumpleañera.</p></div>
+      </div>
+    </section>
+
+    <section class="rsvp section" id="confirmar">
+      <div class="rsvp__sparkle">✧</div>
+      <div class="section-kicker reveal">TU PRESENCIA ES MI MEJOR REGALO</div>
+      <h2 class="section-title reveal">¿Me acompañás<br><em>en esta noche?</em></h2>
+      <p class="rsvp__copy reveal">Me haría muy feliz compartir este momento con vos. Por favor, confirmá tu asistencia.</p>
+      <a class="button button--whatsapp reveal" id="whatsappLink" href="#" target="_blank" rel="noopener"><span class="wa-mark">◉</span> Confirmar asistencia</a>
+      <p class="rsvp__note reveal">La confirmación se abrirá en WhatsApp para que puedas enviarla.</p>
+    </section>
+
+    <footer class="footer">
+      <div class="footer__star">✧</div>
+      <p>CON TODO MI CARIÑO</p>
+      <strong id="footerName">Nombre</strong>
+      <span>Mis quince · <span id="footerYear">2027</span></span>
+    </footer>
+  </main>
+  <audio id="backgroundMusic" preload="none" loop></audio>
+  <script src="js/script.js"></script>
+</body>
+</html>

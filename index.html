@@ -21,6 +21,43 @@
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+
+<!-- PANTALLA DE BIENVENIDA -->
+<div class="welcome-screen" id="welcomeScreen">
+    <div class="welcome-stars"></div>
+
+    <div class="welcome-content">
+        <span class="welcome-eyebrow">UNA NOCHE MÁGICA TE ESPERA</span>
+
+        <div class="welcome-ornament">✧</div>
+
+        <p class="welcome-pretitle">Estás invitado a celebrar</p>
+
+        <div class="welcome-number">15</div>
+
+        <h1 class="welcome-name">Agustina Bernigole</h1>
+
+        <p class="welcome-date">MIS QUINCE AÑOS · 2027</p>
+
+        <div class="welcome-divider">
+            <span>✦</span>
+        </div>
+
+        <p class="welcome-message">
+            Hay momentos que merecen ser soñados...<br>
+            y este es uno de ellos.
+        </p>
+
+        <button class="welcome-button" id="enterInvitation">
+            INGRESAR A LA INVITACIÓN
+            <span>→</span>
+        </button>
+
+        <p class="welcome-footer">CON MUCHO CARIÑO, AGUSTINA</p>
+    </div>
+</div>
+<!-- FIN PANTALLA DE BIENVENIDA -->
+
   <div class="ambient" aria-hidden="true"><div class="ambient__glow"></div><div id="stars"></div></div>
   <header class="topbar">
     <a class="monogram" href="#inicio" aria-label="Volver al inicio">15<span>✦</span></a>
@@ -30,6 +67,7 @@
   </header>
 
   <main>
+
     <section class="hero" id="inicio">
       <div class="hero__ornament hero__ornament--left" aria-hidden="true"></div>
       <div class="hero__ornament hero__ornament--right" aria-hidden="true"></div>
@@ -73,20 +111,7 @@
       <p class="gallery-hint">DESLIZÁ PARA VER MÁS <span>↔</span></p>
     </section>
 
-    <section class="details section" id="evento">
-      <div class="section-kicker reveal">AGENDÁ LA FECHA</div>
-      <h2 class="section-title reveal">La celebración</h2>
-      <div class="details-card reveal">
-        <div class="details-card__top"><span>✦</span><span>15 AÑOS</span><span>✦</span></div>
-        <div class="detail-row"><span class="detail-icon">✧</span><div><small>FECHA</small><strong id="eventDate">01 de enero de 2027</strong></div></div>
-        <div class="detail-row"><span class="detail-icon">◷</span><div><small>HORARIO</small><strong id="eventTime">21:00 hs</strong></div></div>
-        <div class="detail-row"><span class="detail-icon">⌖</span><div><small>LUGAR</small><strong id="eventVenue">Nombre del salón</strong><p id="eventAddress">Dirección del evento</p></div></div>
-        <div class="detail-row"><span class="detail-icon">♢</span><div><small>MODALIDAD DE VESTIMENTA</small><strong id="eventDress">Elegante</strong></div></div>
-        <a class="button button--outline" id="mapsLink" href="#" target="_blank" rel="noopener">Cómo llegar <span>↗</span></a>
-      </div>
-    </section>
-
-    <section class="countdown-section section">
+ <section class="countdown-section section">
       <div class="section-kicker reveal">LA CUENTA REGRESIVA COMENZÓ</div>
       <h2 class="section-title reveal">Falta muy <em>poquito</em></h2>
       <div class="countdown reveal" aria-live="off">
@@ -97,16 +122,228 @@
       </div>
     </section>
 
-    <section class="dress section">
-      <div class="section-kicker reveal">UNA PALETA PARA BRILLAR</div>
-      <h2 class="section-title reveal">Colores <em> sugeridos</em></h2>
-      <p class="section-subtitle reveal">Te proponemos esta paleta para acompañar la magia de la noche.</p>
-      <div class="palette" id="palette"></div>
-      <div class="reserved reveal">
-        <div class="reserved__swatch" id="reservedSwatch"></div>
-        <div><span class="reserved__label">COLOR RESERVADO</span><h3>Un color especial para una noche especial.</h3><p>Este tono está reservado exclusivamente para la cumpleañera.</p></div>
+
+<!-- =====================================
+     TRIVIA DE AGUSTINA
+===================================== -->
+
+<section class="trivia-section section" id="trivia">
+
+    <div class="trivia-container">
+
+        <div class="trivia-heading">
+            <span class="section-kicker">UN PEQUEÑO DESAFÍO</span>
+
+            <div class="trivia-star">✧</div>
+
+            <h2>¿Cuánto conocés <em>a Agustina?</em></h2>
+
+            <p>
+                Cinco preguntas para descubrir quién
+                conoce mejor a la cumpleañera.
+            </p>
+        </div>
+
+        <!-- INICIO -->
+        <div class="trivia-panel" id="triviaStart">
+
+            <div class="trivia-emblem">15</div>
+
+            <h3>¿Te animás al desafío?</h3>
+
+            <p>
+                Demostrá cuánto sabés sobre Agustina
+                y buscá tu lugar en el ranking.
+            </p>
+
+            <button class="trivia-button" id="triviaStartButton">
+                COMENZAR TRIVIA <span>→</span>
+            </button>
+
+        </div>
+
+        <!-- PREGUNTAS -->
+        <div class="trivia-panel" id="triviaGame" hidden>
+
+            <div class="trivia-progress">
+                <span id="triviaProgressText">PREGUNTA 1 DE 5</span>
+                <span id="triviaScore">0 PUNTOS</span>
+            </div>
+
+            <div class="trivia-progress-track">
+                <div id="triviaProgressBar"></div>
+            </div>
+
+            <h3 id="triviaQuestion"></h3>
+
+            <div class="trivia-options" id="triviaOptions"></div>
+
+            <p class="trivia-feedback" id="triviaFeedback"
+               aria-live="polite"></p>
+
+        </div>
+
+        <!-- INGRESO DEL NOMBRE -->
+        <div class="trivia-panel" id="triviaName" hidden>
+
+            <div class="trivia-emblem">✧</div>
+
+            <h3>¡Terminaste el desafío!</h3>
+
+            <p>
+                Ya tenemos tu resultado.
+                ¿Con qué nombre querés aparecer en el ranking?
+            </p>
+
+            <input
+                type="text"
+                id="triviaPlayerName"
+                maxlength="30"
+                placeholder="Escribí tu nombre"
+                autocomplete="nickname"
+            >
+
+            <button class="trivia-button" id="triviaSaveButton">
+                GUARDAR MI PUNTAJE <span>→</span>
+            </button>
+
+            <p id="triviaSaveError" class="trivia-feedback"
+               aria-live="polite"></p>
+
+        </div>
+
+        <!-- RESULTADO -->
+        <div class="trivia-panel" id="triviaResult" hidden>
+
+            <div class="trivia-emblem">✧</div>
+
+            <span class="section-kicker">TU RESULTADO</span>
+
+            <div class="trivia-final-score">
+                <span id="triviaFinalScore">0</span>
+                <small>/ 5</small>
+            </div>
+
+            <h3 id="triviaFinalPhrase"></h3>
+
+            <p id="triviaFinalName"></p>
+
+            <div class="trivia-result-decoration">✦</div>
+
+        </div>
+
+        <!-- RANKING -->
+        <div class="trivia-ranking">
+
+            <div class="trivia-ranking-heading">
+                <span class="trivia-crown">♛</span>
+
+                <span class="section-kicker">LOS MEJORES CINCO</span>
+
+                <h3>Salón de la fama</h3>
+
+                <p>¿Quién conoce mejor a Agustina?</p>
+            </div>
+
+            <div id="triviaRankingList" class="trivia-ranking-list">
+
+                <p class="trivia-loading">
+                    Cargando ranking...
+                </p>
+
+            </div>
+
+            <p class="trivia-ranking-footer">
+                EL RANKING SE ACTUALIZA CON CADA NUEVO PARTICIPANTE
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- FIN TRIVIA -->
+
+
+    <section class="details section" id="evento">
+      <div class="section-kicker reveal">AGENDÁ LA FECHA</div>
+      <h2 class="section-title reveal">La celebración</h2>
+      <div class="details-card reveal">
+        <div class="details-card__top"><span>✦</span><span>15 AÑOS</span><span>✦</span></div>
+        <div class="detail-row"><span class="detail-icon">✧</span><div><small>FECHA</small><strong id="eventDate">01 de enero de 2027</strong></div></div>
+        <div class="detail-row"><span class="detail-icon">◷</span><div><small>HORARIO</small><strong id="eventTime">21:00 hs</strong></div></div>
+        <div class="detail-row"><span class="detail-icon">⌖</span><div><small>LUGAR</small><strong id="eventVenue">Nombre del salón</strong><p id="eventAddress">Dirección del evento</p></div></div>
+        <div class="detail-row dress-trigger-row">
+  <span class="detail-icon">♢</span>
+  <div class="dress-trigger-content">
+    <small>MODALIDAD DE VESTIMENTA</small>
+    <button class="dress-open-button" id="openDressModal">
+      Ver dress code <span>↗</span>
+    </button>
+  </div>
+</div>
+        <a class="button button--outline" id="mapsLink" href="#" target="_blank" rel="noopener">Cómo llegar <span>↗</span></a>
       </div>
     </section>
+
+<!-- POPUP DE DRESS CODE -->
+<div class="dress-modal" id="dressModal" aria-hidden="true">
+  <div class="dress-modal__overlay" id="closeDressOverlay"></div>
+
+  <div class="dress-modal__card" role="dialog"
+       aria-modal="true" aria-labelledby="dressModalTitle">
+
+    <button class="dress-modal__close" id="closeDressModal"
+            aria-label="Cerrar">×</button>
+
+    <span class="section-kicker">UNA NOCHE PARA BRILLAR</span>
+
+    <div class="dress-modal__ornament">✧</div>
+
+    <h2 id="dressModalTitle">Código de <em>vestimenta</em></h2>
+
+    <p class="dress-modal__intro">
+      Para acompañar la elegancia de esta noche especial,
+      te compartimos algunas recomendaciones.
+    </p>
+
+    <div class="dress-modal__code">
+      <span>DRESS CODE</span>
+      <strong id="modalDressCode">Elegante sport</strong>
+    </div>
+
+    <div class="dress-modal__divider">
+      <span>✦</span>
+    </div>
+
+    <h3>Colores recomendados</h3>
+    <p class="dress-modal__description">
+      Elegí el tono que más te guste dentro de esta paleta.
+    </p>
+
+    <div class="palette" id="palette"></div>
+
+    <div class="reserved">
+      <div class="reserved__swatch" id="reservedSwatch"></div>
+
+      <div>
+        <span class="reserved__label">COLOR EXCLUSIVO DE AGUSTINA</span>
+        <h3>Un color especial para una noche especial.</h3>
+        <p>
+          Este tono está reservado exclusivamente
+          para la cumpleañera.
+        </p>
+      </div>
+    </div>
+
+    <p class="dress-modal__footer">
+      ¡Gracias por acompañarnos en este momento tan especial!
+    </p>
+
+  </div>
+</div>
+<!-- FIN POPUP -->
 
     <section class="rsvp section" id="confirmar">
       <div class="rsvp__sparkle">✧</div>
@@ -125,6 +362,7 @@
     </footer>
   </main>
   <audio id="backgroundMusic" preload="none" loop></audio>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="js/script.js"></script>
 </body>
 </html>

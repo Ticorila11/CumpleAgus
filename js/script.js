@@ -51,7 +51,6 @@ $("eventDate").textContent = longDate(dateObj);
 $("eventTime").textContent = `${CONFIG.hora} hs`;
 $("eventVenue").textContent = CONFIG.salon;
 $("eventAddress").textContent = CONFIG.direccion;
-$("eventDress").textContent = CONFIG.dressCode;
 $("coverPhoto").src = CONFIG.portada;
 
 const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(CONFIG.mapsQuery || CONFIG.direccion)}`;
@@ -79,6 +78,42 @@ CONFIG.coloresRecomendados.forEach((color) => {
   item.append(swatch, name);
   palette.append(item);
 });
+
+/* =========================================
+   POPUP DE DRESS CODE
+========================================= */
+
+$("modalDressCode").textContent = CONFIG.dressCode;
+
+const dressModal = $("dressModal");
+const openDressModal = $("openDressModal");
+const closeDressModal = $("closeDressModal");
+const closeDressOverlay = $("closeDressOverlay");
+
+function openDress() {
+    dressModal.classList.add("is-open");
+    dressModal.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+    closeDressModal.focus();
+}
+
+function closeDress() {
+    dressModal.classList.remove("is-open");
+    dressModal.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+    openDressModal.focus();
+}
+
+openDressModal.addEventListener("click", openDress);
+closeDressModal.addEventListener("click", closeDress);
+closeDressOverlay.addEventListener("click", closeDress);
+
+document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && dressModal.classList.contains("is-open")) {
+        closeDress();
+    }
+});
+
 $("reservedSwatch").style.background = CONFIG.colorExclusivo;
 
 /* Galería: admite fotos que todavía no fueron cargadas sin romper el diseño. */
@@ -161,22 +196,53 @@ updateCountdown();
 setInterval(updateCountdown, 1000);
 
 /* Música: comienza únicamente cuando el invitado toca el control. */
+
+/* =========================================
+   BIENVENIDA + INICIO DE MÚSICA
+========================================= */
+
 const audio = $("backgroundMusic");
 audio.src = CONFIG.musica;
-$("musicToggle").addEventListener("click", async () => {
-  try {
-    if (audio.paused) {
-      await audio.play();
-      $("musicLabel").textContent = "Pausar";
-      $("musicToggle").setAttribute("aria-label","Pausar música");
-    } else {
-      audio.pause();
-      $("musicLabel").textContent = "Música";
-      $("musicToggle").setAttribute("aria-label","Reproducir música");
+
+const welcomeScreen = $("welcomeScreen");
+const enterButton = $("enterInvitation");
+const musicToggle = $("musicToggle");
+const musicLabel = $("musicLabel");
+
+document.body.classList.add("welcome-active");
+
+enterButton.addEventListener("click", () => {
+
+    // Iniciar música al tocar ingresar
+    audio.play().then(() => {
+        musicLabel.textContent = "Pausar";
+        musicToggle.setAttribute("aria-label", "Pausar música");
+    }).catch((error) => {
+        console.warn("No se pudo iniciar la música:", error);
+    });
+
+    // Ocultar pantalla de bienvenida
+    welcomeScreen.classList.add("is-hidden");
+
+    document.body.classList.remove("welcome-active");
+
+});
+
+// Control para pausar y reanudar música
+musicToggle.addEventListener("click", async () => {
+    try {
+        if (audio.paused) {
+            await audio.play();
+            musicLabel.textContent = "Pausar";
+            musicToggle.setAttribute("aria-label", "Pausar música");
+        } else {
+            audio.pause();
+            musicLabel.textContent = "CANCIÓN";
+            musicToggle.setAttribute("aria-label", "Reproducir música");
+        }
+    } catch (error) {
+        console.warn("No se pudo reproducir el audio:", error);
     }
-  } catch {
-    alert("No se pudo reproducir el audio. Verificá que exista audio/cancion.mp3.");
-  }
 });
 
 /* Aparición al hacer scroll */
@@ -201,3 +267,320 @@ for (let i = 0; i < 65; i++) {
   star.style.animationDuration = `${3 + Math.random() * 4}s`;
   stars.append(star);
 }
+
+
+/* =========================================
+   TRIVIA AGUSTINA - MOTOR DEL JUEGO
+========================================= */
+
+// CONFIGURACIÓN SUPABASE
+const TRIVIA_SUPABASE_URL = "https://bzgzjnqajbgsejfycowy.supabase.co";
+const TRIVIA_SUPABASE_KEY = "sb_publishable_TqwVTzXtei0u-2eD0fGCrA_ODWWUG5I";
+
+const triviaDB = window.supabase.createClient(
+    TRIVIA_SUPABASE_URL,
+    TRIVIA_SUPABASE_KEY
+);
+
+// PREGUNTAS
+const TRIVIA_QUESTIONS = [
+    {
+        question: "¿Cuál es su comida favorita?",
+        answers: [
+            "Pizza",
+            "Milanesas",
+            "Pastas",
+            "Hamburguesas"
+        ],
+        correct: 3
+    },
+    {
+        question: "¿Cuál es su segundo nombre?",
+        answers: [
+            "Maite",
+            "Lucila",
+            "Jesica",
+            "No tiene"
+        ],
+        correct: 0
+    },
+    {
+        question: "¿Cuál es su color favorito?",
+        answers: [
+            "Azul",
+            "Lila",
+            "Verde",
+            "Rojo"
+        ],
+        correct: 0
+    },
+    {
+        question: "¿A qué lugar sueña viajar?",
+        answers: [
+            "Disney",
+            "Japón",
+            "Italia",
+            "París"
+        ],
+        correct: 2
+    },
+    {
+        question: "¿Cómo se llama su mascota?",
+        answers: [
+            "Mushu",
+            "Shuri",
+            "Pegaso",
+            "Morita"
+        ],
+        correct: 1
+    }
+];
+
+// FRASES SEGÚN PUNTAJE
+const TRIVIA_PHRASES = [
+    "Tan amigos no somos 😂",
+    "Tenemos que juntarnos más... 👀",
+    "Algo sabés, pero falta mucho 😂",
+    "¡Bastante bien! 💙",
+    "¡Sos de mi círculo íntimo! ✨",
+    "¡NO TENGO SECRETOS PARA VOS! 👑"
+];
+
+// ELEMENTOS
+const triviaStart = document.getElementById("triviaStart");
+const triviaGame = document.getElementById("triviaGame");
+const triviaName = document.getElementById("triviaName");
+const triviaResult = document.getElementById("triviaResult");
+
+const triviaStartButton = document.getElementById("triviaStartButton");
+const triviaQuestion = document.getElementById("triviaQuestion");
+const triviaOptions = document.getElementById("triviaOptions");
+
+const triviaProgressText = document.getElementById("triviaProgressText");
+const triviaProgressBar = document.getElementById("triviaProgressBar");
+const triviaScore = document.getElementById("triviaScore");
+const triviaFeedback = document.getElementById("triviaFeedback");
+
+const triviaPlayerName = document.getElementById("triviaPlayerName");
+const triviaSaveButton = document.getElementById("triviaSaveButton");
+const triviaSaveError = document.getElementById("triviaSaveError");
+
+const triviaFinalScore = document.getElementById("triviaFinalScore");
+const triviaFinalPhrase = document.getElementById("triviaFinalPhrase");
+const triviaFinalName = document.getElementById("triviaFinalName");
+
+const triviaRankingList = document.getElementById("triviaRankingList");
+
+// ESTADO DEL JUEGO
+let triviaCurrentQuestion = 0;
+let triviaPoints = 0;
+let triviaAnswered = false;
+let triviaFinished = false;
+
+function showTriviaScreen(screen) {
+    [triviaStart, triviaGame, triviaName, triviaResult]
+        .forEach(element => element.hidden = true);
+
+    screen.hidden = false;
+}
+
+// INICIAR
+triviaStartButton.addEventListener("click", () => {
+    triviaCurrentQuestion = 0;
+    triviaPoints = 0;
+    triviaAnswered = false;
+    triviaFinished = false;
+
+    showTriviaScreen(triviaGame);
+    renderTriviaQuestion();
+});
+
+// MOSTRAR PREGUNTA
+function renderTriviaQuestion() {
+    const question = TRIVIA_QUESTIONS[triviaCurrentQuestion];
+
+    triviaAnswered = false;
+
+    triviaProgressText.textContent =
+        `PREGUNTA ${triviaCurrentQuestion + 1} DE 5`;
+
+    triviaProgressBar.style.width =
+        `${((triviaCurrentQuestion + 1) / 5) * 100}%`;
+
+    triviaScore.textContent = `${triviaPoints} PUNTOS`;
+
+    triviaQuestion.textContent = question.question;
+    triviaFeedback.textContent = "";
+    triviaOptions.replaceChildren();
+
+    question.answers.forEach((answer, index) => {
+
+        const button = document.createElement("button");
+
+        button.type = "button";
+        button.className = "trivia-option";
+        button.textContent = `${String.fromCharCode(65 + index)}) ${answer}`;
+
+        button.addEventListener("click", () => {
+            selectTriviaAnswer(index, button);
+        });
+
+        triviaOptions.appendChild(button);
+    });
+}
+
+// RESPONDER
+function selectTriviaAnswer(selected, selectedButton) {
+    if (triviaAnswered) return;
+
+    triviaAnswered = true;
+
+    const question = TRIVIA_QUESTIONS[triviaCurrentQuestion];
+    const buttons = triviaOptions.querySelectorAll("button");
+
+    buttons.forEach(button => button.disabled = true);
+
+    if (selected === question.correct) {
+        triviaPoints++;
+        selectedButton.classList.add("correct");
+        triviaFeedback.textContent = "¡Correcto! Sumaste un punto ✨";
+    } else {
+        selectedButton.classList.add("incorrect");
+        triviaFeedback.textContent = "¡Esa no era! Seguimos... 💙";
+    }
+
+    // Evitar confusiones: se muestra la respuesta correcta.
+    if (selected !== question.correct) {
+        buttons[question.correct].classList.add("correct");
+    }
+
+    triviaScore.textContent = `${triviaPoints} PUNTOS`;
+
+    setTimeout(() => {
+        triviaCurrentQuestion++;
+
+        if (triviaCurrentQuestion < TRIVIA_QUESTIONS.length) {
+            renderTriviaQuestion();
+        } else {
+            finishTrivia();
+        }
+    }, 1100);
+}
+
+// FINALIZAR PREGUNTAS
+function finishTrivia() {
+    triviaFinished = true;
+    showTriviaScreen(triviaName);
+    triviaPlayerName.focus();
+}
+
+// GUARDAR RESULTADO
+triviaSaveButton.addEventListener("click", saveTriviaResult);
+
+triviaPlayerName.addEventListener("keydown", event => {
+    if (event.key === "Enter") saveTriviaResult();
+});
+
+async function saveTriviaResult() {
+    if (!triviaFinished || triviaSaveButton.disabled) return;
+
+    const name = triviaPlayerName.value.trim();
+
+    if (!name) {
+        triviaSaveError.textContent = "¡Ingresá tu nombre para continuar!";
+        triviaPlayerName.focus();
+        return;
+    }
+
+    triviaSaveButton.disabled = true;
+    triviaSaveError.textContent = "Guardando tu resultado...";
+
+    try {
+        const { error } = await triviaDB
+            .from("trivia_intentos")
+            .insert({
+                nombre: name,
+                puntaje: triviaPoints
+            });
+
+        if (error) throw error;
+
+        triviaFinalScore.textContent = triviaPoints;
+        triviaFinalPhrase.textContent = TRIVIA_PHRASES[triviaPoints];
+        triviaFinalName.textContent = `${name}, este es tu resultado.`;
+
+        showTriviaScreen(triviaResult);
+
+        await loadTriviaRanking();
+
+    } catch (error) {
+        console.error("Error guardando trivia:", error);
+        triviaSaveError.textContent =
+            "No pudimos guardar tu resultado. Revisá tu conexión e intentá nuevamente.";
+        triviaSaveButton.disabled = false;
+    }
+}
+
+// RANKING: CINCO MEJORES
+async function loadTriviaRanking() {
+    triviaRankingList.replaceChildren();
+
+    const loading = document.createElement("p");
+    loading.className = "trivia-loading";
+    loading.textContent = "Actualizando ranking...";
+    triviaRankingList.appendChild(loading);
+
+    try {
+        const { data, error } = await triviaDB
+            .from("trivia_intentos")
+            .select("nombre, puntaje, created_at")
+            .order("puntaje", { ascending: false })
+            .order("created_at", { ascending: true })
+            .limit(5);
+
+        if (error) throw error;
+
+        triviaRankingList.replaceChildren();
+
+        if (!data || data.length === 0) {
+            const empty = document.createElement("p");
+            empty.className = "trivia-empty";
+            empty.textContent = "¡Sé el primero en participar!";
+            triviaRankingList.appendChild(empty);
+            return;
+        }
+
+        data.forEach((player, index) => {
+            const row = document.createElement("div");
+            row.className = "trivia-rank-item";
+
+            const position = document.createElement("span");
+            position.className = "trivia-rank-position";
+            position.textContent = ["🥇", "🥈", "🥉", "4º", "5º"][index];
+
+            const name = document.createElement("span");
+            name.className = "trivia-rank-name";
+            name.textContent = player.nombre;
+
+            const score = document.createElement("span");
+            score.className = "trivia-rank-score";
+            score.textContent = `${player.puntaje}/5`;
+
+            row.append(position, name, score);
+            triviaRankingList.appendChild(row);
+        });
+
+    } catch (error) {
+        console.error("Error cargando ranking:", error);
+        triviaRankingList.replaceChildren();
+
+        const message = document.createElement("p");
+        message.className = "trivia-empty";
+        message.textContent = "No pudimos cargar el ranking. Intentá nuevamente más tarde.";
+        triviaRankingList.appendChild(message);
+    }
+}
+
+// CARGAR RANKING AL ABRIR LA PÁGINA
+loadTriviaRanking();
+

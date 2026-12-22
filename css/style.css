@@ -28,3 +28,792 @@
 .reveal{opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}.reveal.is-visible{opacity:1;transform:translateY(0)}
 @media(max-width:600px){.topbar{padding:0 22px;height:62px}.hero{min-height:850px;min-height:100svh;padding-top:75px}.hero__portrait-wrap{width:140px;height:140px;margin:24px auto 21px}.hero__message{font-size:18px}.hero__scroll{bottom:-52px}.section{padding:86px 20px}.intro{padding-top:95px}.gallery-shell{padding:0 35px}.gallery-arrow{width:32px;height:32px;font-size:24px}.gallery-photo{height:clamp(280px,95vw,420px);padding:6px}.gallery-photo:after{inset:6px}.details-card{padding:28px 22px}.countdown{gap:12px}.count-unit{min-width:48px}.count-unit span{font-size:7px;letter-spacing:1px}.reserved{padding:17px;gap:15px}.reserved__swatch{width:55px;height:75px}.palette{gap:20px 13px}.palette-item{width:72px}.swatch{width:55px;height:55px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
+
+/* =========================================
+   PANTALLA DE BIENVENIDA
+========================================= */
+
+body.welcome-active {
+    overflow: hidden;
+}
+
+.welcome-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 25px;
+    overflow: hidden;
+
+    background:
+        radial-gradient(ellipse at center, #193963 0%, #0b2045 48%, #050f22 100%);
+
+    opacity: 1;
+    visibility: visible;
+
+    transition:
+        opacity 1s ease,
+        visibility 1s ease;
+}
+
+.welcome-screen::before {
+    content: "";
+    position: absolute;
+    inset: 15px;
+
+    border: 1px solid #c7d6e855;
+    pointer-events: none;
+}
+
+.welcome-screen::after {
+    content: "";
+    position: absolute;
+    inset: 25px;
+
+    border: 1px solid #d9c49b35;
+    pointer-events: none;
+}
+
+.welcome-screen.is-hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.welcome-content {
+    width: 100%;
+    max-width: 500px;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+
+    animation: welcomeAppear 1.5s ease both;
+}
+
+@keyframes welcomeAppear {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.welcome-eyebrow {
+    font-size: 9px;
+    letter-spacing: 4px;
+    color: #c7d6e8;
+}
+
+.welcome-ornament {
+    color: #d9c49b;
+    font-size: 30px;
+    margin: 25px 0;
+}
+
+.welcome-pretitle {
+    font: italic 20px var(--serif);
+    color: #dceafa;
+    margin: 0;
+}
+
+.welcome-number {
+    font: 400 clamp(130px, 25vw, 190px)/0.95 var(--serif);
+    color: #edf4fc;
+    letter-spacing: -10px;
+    text-shadow: 0 0 55px #9bc5ff55;
+    margin: 20px auto;
+    text-align: center;
+}
+
+.welcome-name {
+    font: 500 clamp(32px, 7vw, 48px)/1 var(--serif);
+    color: #fff;
+    margin: 15px 0;
+}
+
+.welcome-date {
+    font-size: 9px;
+    letter-spacing: 3px;
+    color: #b9cce4;
+}
+
+.welcome-divider {
+    width: 180px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #d9c49b, transparent);
+    margin: 35px auto;
+    position: relative;
+}
+
+.welcome-divider span {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    background: #10284b;
+    padding: 0 12px;
+    color: #d9c49b;
+}
+
+.welcome-message {
+    font: italic 19px/1.5 var(--serif);
+    color: #dceafa;
+    margin-bottom: 35px;
+}
+
+.welcome-button {
+    min-height: 58px;
+    width: min(100%, 320px);
+    padding: 0 22px;
+
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+
+    border: 1px solid #e5effb;
+    background: linear-gradient(110deg, #e8f1fb, #b9cde5);
+
+    color: #10284b;
+    font-family: var(--sans);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 2px;
+
+    cursor: pointer;
+
+    box-shadow: 0 10px 40px #a9c9ed30;
+    transition: .35s ease;
+}
+
+.welcome-button:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 15px 45px #a9c9ed55;
+}
+
+.welcome-button span {
+    font-size: 19px;
+}
+
+.welcome-footer {
+    margin-top: 45px;
+    font-size: 8px;
+    letter-spacing: 3px;
+    color: #9db3cf;
+}
+
+@media(max-height: 700px) {
+    .welcome-content {
+        transform: scale(.85);
+    }
+
+    .welcome-ornament {
+        margin: 12px 0;
+    }
+
+    .welcome-divider {
+        margin: 20px auto;
+    }
+
+    .welcome-message {
+        margin-bottom: 20px;
+    }
+
+    .welcome-footer {
+        margin-top: 25px;
+    }
+}
+
+/* =========================================
+   BOTÓN DRESS CODE EN AGENDA
+========================================= */
+
+.dress-trigger-content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.dress-open-button {
+    border: 1px solid #c7d6e877;
+    background: linear-gradient(110deg, #ffffff14, #ffffff05);
+    color: #e5effb;
+    padding: 9px 15px;
+    margin-top: 5px;
+    font-family: var(--sans);
+    font-size: 10px;
+    letter-spacing: 1.3px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: .3s ease;
+}
+
+.dress-open-button span {
+    color: var(--gold);
+    margin-left: 9px;
+}
+
+.dress-open-button:hover {
+    background: #dceafa20;
+    border-color: #d9c49b;
+    transform: translateY(-2px);
+}
+
+/* =========================================
+   POPUP DRESS CODE
+========================================= */
+
+.dress-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transition: opacity .4s ease, visibility .4s ease;
+}
+
+.dress-modal.is-open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+.dress-modal__overlay {
+    position: absolute;
+    inset: 0;
+    background: #020918dd;
+    backdrop-filter: blur(12px);
+}
+
+.dress-modal__card {
+    position: relative;
+    z-index: 1;
+
+    width: min(100%, 560px);
+    max-height: 88vh;
+    overflow-y: auto;
+
+    padding: 45px 35px 30px;
+    text-align: center;
+
+    border: 1px solid #c7d6e877;
+
+    background:
+        radial-gradient(ellipse at top, #244875 0%, #102747 45%, #08172f 100%);
+
+    box-shadow: 0 30px 100px #0009;
+
+    transform: translateY(25px) scale(.97);
+    transition: transform .4s ease;
+}
+
+.dress-modal.is-open .dress-modal__card {
+    transform: translateY(0) scale(1);
+}
+
+.dress-modal__close {
+    position: absolute;
+    top: 12px;
+    right: 17px;
+
+    width: 38px;
+    height: 38px;
+
+    border: 1px solid #ffffff40;
+    border-radius: 50%;
+    background: #ffffff0b;
+
+    color: #edf4fc;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+.dress-modal__ornament {
+    color: var(--gold);
+    font-size: 30px;
+    margin: 20px 0 10px;
+}
+
+.dress-modal__card h2 {
+    font: 500 clamp(35px, 7vw, 48px)/1.1 var(--serif);
+    margin: 10px 0;
+    color: #edf4fc;
+}
+
+.dress-modal__card h2 em {
+    color: #c7d9ef;
+    font-weight: 400;
+}
+
+.dress-modal__intro,
+.dress-modal__description {
+    font-size: 12px;
+    line-height: 1.8;
+    color: #b5c5d9;
+    max-width: 390px;
+    margin: 15px auto 25px;
+}
+
+.dress-modal__code {
+    padding: 20px;
+    border: 1px solid #d9c49b66;
+    background: #d9c49b0c;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.dress-modal__code span {
+    font-size: 8px;
+    letter-spacing: 3px;
+    color: var(--gold);
+}
+
+.dress-modal__code strong {
+    font: 500 29px var(--serif);
+    color: #edf4fc;
+}
+
+.dress-modal__divider {
+    width: 180px;
+    height: 1px;
+    margin: 32px auto;
+    background: linear-gradient(90deg, transparent, #d9c49b99, transparent);
+    position: relative;
+}
+
+.dress-modal__divider span {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    padding: 0 12px;
+    background: #102747;
+    color: var(--gold);
+}
+
+.dress-modal__card > h3 {
+    font: 500 25px var(--serif);
+    color: #edf4fc;
+    margin: 0;
+}
+
+/* Paleta dentro del popup */
+
+.dress-modal .palette {
+    margin: 30px auto 35px;
+    gap: 20px;
+}
+
+.dress-modal .palette-item {
+    width: 76px;
+}
+
+.dress-modal .swatch {
+    width: 55px;
+    height: 55px;
+}
+
+/* Color exclusivo */
+
+.dress-modal .reserved {
+    margin-top: 15px;
+    padding: 18px;
+    gap: 15px;
+    background: #ffffff08;
+}
+
+.dress-modal .reserved__swatch {
+    width: 58px;
+    height: 75px;
+}
+
+.dress-modal .reserved h3 {
+    font-size: 19px;
+}
+
+.dress-modal .reserved p {
+    font-size: 10px;
+}
+
+.dress-modal__footer {
+    font: italic 15px var(--serif);
+    color: #c7d9ef;
+    margin: 28px 0 0;
+}
+
+@media(max-width: 480px) {
+    .dress-modal {
+        padding: 12px;
+    }
+
+    .dress-modal__card {
+        padding: 42px 17px 25px;
+        max-height: 90vh;
+    }
+
+    .dress-modal .palette {
+        gap: 15px;
+    }
+
+    .dress-modal .palette-item {
+        width: 65px;
+    }
+
+    .dress-modal .swatch {
+        width: 48px;
+        height: 48px;
+    }
+
+    .dress-modal .reserved {
+        padding: 13px;
+        gap: 12px;
+    }
+}
+
+
+/* =========================================
+   TRIVIA - EXPERIENCIA AZUL DE GALA
+========================================= */
+
+.trivia-section {
+    position: relative;
+    overflow: hidden;
+    padding: 100px 20px;
+    background:
+        radial-gradient(ellipse at 50% 20%, #193963 0%, #0b2045 55%, #050f22 100%);
+    color: #edf4fc;
+}
+
+.trivia-section::before {
+    content: "";
+    position: absolute;
+    inset: 16px;
+    border: 1px solid #c7d6e833;
+    pointer-events: none;
+}
+
+.trivia-container {
+    position: relative;
+    z-index: 1;
+    width: min(100%, 650px);
+    margin: auto;
+}
+
+.trivia-heading,
+.trivia-ranking-heading {
+    text-align: center;
+}
+
+.trivia-heading h2 {
+    font: 400 clamp(34px, 7vw, 53px)/1.15 var(--serif);
+    margin: 15px 0;
+}
+
+.trivia-heading h2 em {
+    color: #c7d9ef;
+}
+
+.trivia-heading p,
+.trivia-panel > p {
+    color: #b9cce4;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.trivia-star {
+    color: #d9c49b;
+    font-size: 32px;
+    margin: 18px;
+}
+
+.trivia-panel {
+    margin: 35px 0;
+    padding: 38px 30px;
+    text-align: center;
+    background:
+        linear-gradient(145deg, #ffffff10, #ffffff04);
+    border: 1px solid #c7d6e855;
+    box-shadow: 0 20px 60px #0003;
+    backdrop-filter: blur(12px);
+}
+
+.trivia-panel[hidden] {
+    display: none !important;
+}
+
+.trivia-emblem {
+    width: 75px;
+    height: 75px;
+    margin: 0 auto 20px;
+    display: grid;
+    place-items: center;
+    border: 1px solid #d9c49b99;
+    border-radius: 50%;
+    color: #e7d8b5;
+    font: 38px var(--serif);
+}
+
+.trivia-panel h3 {
+    font: 400 29px/1.25 var(--serif);
+    margin: 12px 0;
+}
+
+.trivia-button {
+    min-height: 54px;
+    padding: 0 27px;
+    margin-top: 25px;
+    border: 1px solid #e5effb;
+    background: linear-gradient(110deg, #e8f1fb, #b9cde5);
+    color: #102747;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1.8px;
+    cursor: pointer;
+    transition: .3s ease;
+}
+
+.trivia-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px #a9c9ed35;
+}
+
+.trivia-button:disabled {
+    opacity: .6;
+    cursor: wait;
+    transform: none;
+}
+
+/* Preguntas */
+
+.trivia-progress {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    color: #d9c49b;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+}
+
+.trivia-progress-track {
+    height: 3px;
+    margin: 15px 0 30px;
+    background: #ffffff20;
+}
+
+.trivia-progress-track div {
+    height: 100%;
+    width: 20%;
+    background: #d9c49b;
+    transition: width .3s ease;
+}
+
+.trivia-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.trivia-option {
+    min-height: 58px;
+    padding: 12px;
+    border: 1px solid #c7d6e855;
+    background: #ffffff09;
+    color: #edf4fc;
+    font: 15px var(--serif);
+    cursor: pointer;
+    transition: .25s ease;
+}
+
+.trivia-option:hover:not(:disabled) {
+    background: #ffffff18;
+    border-color: #d9c49b;
+}
+
+.trivia-option.correct {
+    background: #236b4b;
+    border-color: #78d6a2;
+    color: white;
+}
+
+.trivia-option.incorrect {
+    background: #8b303b;
+    border-color: #ff9da5;
+    color: white;
+}
+
+.trivia-option:disabled {
+    cursor: default;
+}
+
+.trivia-feedback {
+    min-height: 20px;
+    color: #d9c49b;
+    font-size: 12px;
+    margin-top: 18px;
+}
+
+/* Nombre */
+
+#triviaPlayerName {
+    display: block;
+    width: 100%;
+    max-width: 350px;
+    min-height: 52px;
+    margin: 25px auto 0;
+    padding: 0 15px;
+    text-align: center;
+    color: #fff;
+    background: #ffffff0c;
+    border: 1px solid #c7d6e877;
+    font: 16px var(--serif);
+    outline: none;
+}
+
+#triviaPlayerName:focus {
+    border-color: #d9c49b;
+}
+
+#triviaPlayerName::placeholder {
+    color: #a9bbd2;
+}
+
+/* Resultado */
+
+.trivia-final-score {
+    margin: 20px;
+    font: 100px/.9 var(--serif);
+    color: #e9f3ff;
+    text-shadow: 0 0 40px #9bc5ff55;
+}
+
+.trivia-final-score small {
+    font-size: 30px;
+    color: #d9c49b;
+}
+
+#triviaFinalPhrase {
+    color: #e7d8b5;
+}
+
+.trivia-result-decoration {
+    color: #d9c49b;
+    font-size: 30px;
+    margin-top: 25px;
+}
+
+/* Ranking */
+
+.trivia-ranking {
+    margin-top: 65px;
+    padding: 35px 25px;
+    border: 1px solid #c7d6e855;
+    background: linear-gradient(145deg, #ffffff0d, #ffffff04);
+}
+
+.trivia-crown {
+    display: block;
+    color: #d9c49b;
+    font-size: 42px;
+    margin-bottom: 10px;
+}
+
+.trivia-ranking-heading h3 {
+    font: 400 34px var(--serif);
+    margin: 12px 0;
+}
+
+.trivia-ranking-heading p {
+    color: #b9cce4;
+    font-size: 12px;
+}
+
+.trivia-ranking-list {
+    margin-top: 30px;
+}
+
+.trivia-rank-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 15px 5px;
+    border-bottom: 1px solid #ffffff1c;
+}
+
+.trivia-rank-position {
+    width: 30px;
+    color: #d9c49b;
+    font: 22px var(--serif);
+}
+
+.trivia-rank-name {
+    flex: 1;
+    font: 17px var(--serif);
+    overflow-wrap: anywhere;
+}
+
+.trivia-rank-score {
+    color: #e7d8b5;
+    font: 20px var(--serif);
+}
+
+.trivia-rank-item:first-child .trivia-rank-position {
+    font-size: 26px;
+}
+
+.trivia-loading,
+.trivia-empty {
+    text-align: center;
+    color: #b9cce4;
+    font-size: 12px;
+    padding: 20px 0;
+}
+
+.trivia-ranking-footer {
+    text-align: center;
+    margin-top: 25px;
+    color: #9db3cf;
+    font-size: 8px;
+    letter-spacing: 1.5px;
+}
+
+@media(max-width: 480px) {
+    .trivia-section {
+        padding: 75px 18px;
+    }
+
+    .trivia-panel {
+        padding: 30px 17px;
+    }
+
+    .trivia-options {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .trivia-option {
+        min-height: 52px;
+    }
+
+    .trivia-ranking {
+        padding: 28px 17px;
+    }
+}
+

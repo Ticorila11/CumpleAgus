@@ -584,3 +584,396 @@ async function loadTriviaRanking() {
 // CARGAR RANKING AL ABRIR LA PÁGINA
 loadTriviaRanking();
 
+
+
+/* =========================================
+   PLAYLIST COLABORATIVA - BUSCADOR + VOTOS
+   Reutiliza la conexión triviaDB de Supabase.
+========================================= */
+(() => {
+    const searchInput = document.getElementById("songSearch");
+    if (!searchInput) return;
+
+    const resultsBox = document.getElementById("songSearchResults");
+    const searchStatus = document.getElementById("songSearchStatus");
+    const clearSearch = document.getElementById("clearSongSearch");
+    const manualToggle = document.getElementById("showManualSong");
+    const manualForm = document.getElementById("manualSongForm");
+    const manualTitle = document.getElementById("manualSongTitle");
+    const manualArtist = document.getElementById("manualSongArtist");
+    const actionMessage = document.getElementById("musicActionMessage");
+    const rankingBox = document.getElementById("songRanking");
+
+    // Identificador local del navegador. Se conserva entre visitas.
+    const VOTER_STORAGE_KEY = "agustina15_music_voter_id";
+    const VOTED_STORAGE_KEY = "agustina15_music_voted_songs";
+
+    function getVoterId() {
+        let id = localStorage.getItem(VOTER_STORAGE_KEY);
+        if (!id) {
+            id = (window.crypto && crypto.randomUUID)
+                ? crypto.randomUUID()
+                : `voter-${Date.now()}-${Math.random().toString(16).slice(2)}`;
+            localStorage.setItem(VOTER_STORAGE_KEY, id);
+        }
+        return id;
+    }
+
+    const voterId = getVoterId();
+
+    function getVotedSongs() {
+        try {
+            return new Set(JSON.parse(localStorage.getItem(VOTED_STORAGE_KEY) || "[]"));
+        } catch {
+            return new Set();
+        }
+    }
+
+    let votedSongs = getVotedSongs();
+    let searchTimer = null;
+    let activeSearchScript = null;
+    let searchRequestId = 0;
+    let songsCache = [];
+
+    function normalizeText(value) {
+        return value.normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+            .toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+    }
+
+    function makeSearchKey(title, artist) {
+        return `${normalizeText(title)}::${normalizeText(artist)}`;
+    }
+
+    function setActionMessage(message, isError = false) {
+        actionMessage.textContent = message;
+        actionMessage.classList.toggle("is-error", isError);
+    }
+
+    function createSongRow(song, index) {
+        const row = document.createElement("div");
+        row.className = "song-rank-item";
+
+        const position = document.createElement("span");
+        position.className = "song-rank-number";
+        position.textContent = index + 1;
+
+        let artwork;
+        if (song.artwork_url) {
+            artwork = document.createElement("img");
+            artwork.className = "song-rank-art";
+            artwork.src = song.artwork_url;
+            artwork.alt = "";
+            artwork.loading = "lazy";
+            artwork.onerror = () => {
+                const placeholder = document.createElement("div");
+                placeholder.className = "song-rank-placeholder";
+                placeholder.textContent = "♫";
+                artwork.replaceWith(placeholder);
+            };
+        } else {
+            artwork = document.createElement("div");
+            artwork.className = "song-rank-placeholder";
+            artwork.textContent = "♫";
+        }
+
+        const info = document.createElement("div");
+        info.className = "song-rank-info";
+        const title = document.createElement("strong");
+        title.textContent = song.title;
+        const artist = document.createElement("span");
+        artist.textContent = song.artist || "Artista no especificado";
+        info.append(title, artist);
+
+        const count = document.createElement("span");
+        count.className = "music-vote-count";
+        count.textContent = `🔥 ${song.votes || 0}`;
+
+        const voteButton = document.createElement("button");
+        voteButton.type = "button";
+        voteButton.className = "music-vote-button";
+        const alreadyVoted = votedSongs.has(String(song.id));
+        voteButton.disabled = alreadyVoted;
+        if (alreadyVoted) voteButton.classList.add("is-voted");
+        voteButton.textContent = alreadyVoted ? "VOTADA ✓" : "🔥 VOTAR";
+        voteButton.addEventListener("click", () => voteForSong(song, voteButton));
+
+        row.append(position, artwork, info, count, voteButton);
+        return row;
+    }
+
+    async function loadSongRanking(showLoading = false) {
+        if (showLoading) {
+            rankingBox.replaceChildren();
+            const loading = document.createElement("p");
+            loading.className = "music-empty";
+            loading.textContent = "Cargando canciones...";
+            rankingBox.append(loading);
+        }
+
+        const { data, error } = await triviaDB
+            .from("playlist_canciones")
+            .select("id, titulo, artista, portada_url, votos, created_at")
+            .order("votos", { ascending: false })
+            .order("created_at", { ascending: true });
+
+        if (error) {
+            console.error("Error cargando playlist:", error);
+            rankingBox.innerHTML = '<p class="music-empty">No pudimos cargar la playlist. Revisá la conexión e intentá nuevamente.</p>';
+            return;
+        }
+
+        songsCache = (data || []).map(song => ({
+            id: song.id,
+            title: song.titulo,
+            artist: song.artista,
+            artwork_url: song.portada_url,
+            votes: song.votos,
+            created_at: song.created_at
+        }));
+
+        rankingBox.replaceChildren();
+        if (!songsCache.length) {
+            const empty = document.createElement("p");
+            empty.className = "music-empty";
+            empty.textContent = "Todavía no hay canciones. ¡Sé el primero en proponer una!";
+            rankingBox.append(empty);
+            return;
+        }
+
+        songsCache.forEach((song, index) => rankingBox.append(createSongRow(song, index)));
+    }
+
+    async function addSong(song) {
+        const title = String(song.title || "").trim();
+        const artist = String(song.artist || "").trim();
+        if (!title || !artist) return;
+
+        setActionMessage("Agregando canción...");
+        const searchKey = makeSearchKey(title, artist);
+
+        const { data: existing, error: findError } = await triviaDB
+            .from("playlist_canciones")
+            .select("id")
+            .eq("clave_busqueda", searchKey)
+            .maybeSingle();
+
+        if (findError) {
+            console.error(findError);
+            setActionMessage("No pudimos comprobar si la canción ya está cargada.", true);
+            return;
+        }
+
+        if (existing) {
+            setActionMessage("¡Esa canción ya está en la playlist! Podés encontrarla abajo y votarla.");
+            await loadSongRanking();
+            return;
+        }
+
+        const { error } = await triviaDB.from("playlist_canciones").insert({
+            titulo: title.slice(0, 120),
+            artista: artist.slice(0, 100),
+            portada_url: song.artwork_url || null,
+            enlace: song.track_url || null,
+            clave_busqueda: searchKey
+        });
+
+        if (error) {
+            // El índice único también evita duplicados si dos invitados la agregan a la vez.
+            if (error.code === "23505") {
+                setActionMessage("¡Esa canción ya fue agregada por otra persona!");
+            } else {
+                console.error("Error agregando canción:", error);
+                setActionMessage("No pudimos agregarla. Intentá nuevamente.", true);
+            }
+            await loadSongRanking();
+            return;
+        }
+
+        setActionMessage(`¡${title} se agregó a la playlist!`);
+        searchInput.value = "";
+        searchRequestId++;
+        if (activeSearchScript) {
+            activeSearchScript.remove();
+            activeSearchScript = null;
+        }
+        resultsBox.hidden = true;
+        manualForm.hidden = true;
+        await loadSongRanking();
+    }
+
+    async function voteForSong(song, button) {
+        if (votedSongs.has(String(song.id))) return;
+        button.disabled = true;
+        button.textContent = "ENVIANDO...";
+
+        const { error } = await triviaDB.from("playlist_votos").insert({
+            cancion_id: song.id,
+            votante_id: voterId
+        });
+
+        if (error) {
+            console.error("Error registrando voto:", error);
+            if (error.code === "23505") {
+                votedSongs.add(String(song.id));
+                localStorage.setItem(VOTED_STORAGE_KEY, JSON.stringify([...votedSongs]));
+                setActionMessage("Ya habías votado esta canción desde este navegador.");
+            } else {
+                setActionMessage("No pudimos registrar tu voto. Revisá tu conexión e intentá otra vez.", true);
+            }
+        } else {
+            votedSongs.add(String(song.id));
+            localStorage.setItem(VOTED_STORAGE_KEY, JSON.stringify([...votedSongs]));
+            setActionMessage(`¡Votaste "${song.title}"! Gracias por elegirla 🔥`);
+        }
+
+        await loadSongRanking();
+    }
+
+    function renderSearchResults(tracks) {
+        resultsBox.replaceChildren();
+        if (!tracks.length) {
+            resultsBox.hidden = true;
+            searchStatus.textContent = "No encontramos resultados. Podés proponerla manualmente.";
+            return;
+        }
+
+        tracks.forEach(track => {
+            const row = document.createElement("div");
+            row.className = "music-search-result";
+
+            const image = document.createElement("img");
+            image.src = (track.artworkUrl100 || "").replace("100x100bb", "200x200bb");
+            image.alt = "";
+            image.loading = "lazy";
+
+            const info = document.createElement("div");
+            info.className = "music-result-info";
+            const title = document.createElement("strong");
+            title.textContent = track.trackName || "Canción sin título";
+            const artist = document.createElement("span");
+            artist.textContent = track.artistName || "Artista desconocido";
+            info.append(title, artist);
+
+            const addButton = document.createElement("button");
+            addButton.type = "button";
+            addButton.className = "music-add-button";
+            addButton.textContent = "+ SUMAR";
+            addButton.addEventListener("click", () => addSong({
+                title: track.trackName,
+                artist: track.artistName,
+                artwork_url: track.artworkUrl100,
+                track_url: track.trackViewUrl
+            }));
+
+            row.append(image, info, addButton);
+            resultsBox.append(row);
+        });
+
+        resultsBox.hidden = false;
+        searchStatus.textContent = `${tracks.length} resultados. Elegí la versión que querés escuchar.`;
+    }
+
+    function searchSongs(term) {
+        // JSONP: evita bloqueos CORS cuando la invitación se abre desde file://
+        // y sigue funcionando cuando está publicada en GitHub Pages.
+        const requestId = ++searchRequestId;
+        if (activeSearchScript) {
+            activeSearchScript.remove();
+            activeSearchScript = null;
+        }
+
+        searchStatus.textContent = "Buscando canciones...";
+        resultsBox.hidden = true;
+
+        const callbackName = "__agustinaPlaylistSearchCallback";
+        let timeoutId;
+
+        window[callbackName] = (result) => {
+            if (requestId !== searchRequestId) return;
+            clearTimeout(timeoutId);
+            if (activeSearchScript) {
+                activeSearchScript.remove();
+                activeSearchScript = null;
+            }
+            delete window[callbackName];
+            renderSearchResults(result && result.results ? result.results : []);
+        };
+
+        const script = document.createElement("script");
+        const params = new URLSearchParams({
+            term,
+            entity: "song",
+            limit: "15",
+            country: "AR",
+            callback: callbackName
+        });
+        script.src = `https://itunes.apple.com/search?${params.toString()}`;
+        script.async = true;
+        script.onerror = () => {
+            if (requestId !== searchRequestId) return;
+            clearTimeout(timeoutId);
+            delete window[callbackName];
+            script.remove();
+            activeSearchScript = null;
+            searchStatus.textContent = "No pudimos consultar el catálogo ahora. Podés proponer la canción manualmente.";
+        };
+        activeSearchScript = script;
+        document.head.appendChild(script);
+
+        timeoutId = setTimeout(() => {
+            if (requestId !== searchRequestId) return;
+            delete window[callbackName];
+            if (activeSearchScript) {
+                activeSearchScript.remove();
+                activeSearchScript = null;
+            }
+            searchStatus.textContent = "La búsqueda está tardando más de lo esperado. Intentá nuevamente o proponela manualmente.";
+        }, 12000);
+    }
+
+    searchInput.addEventListener("input", () => {
+        clearTimeout(searchTimer);
+        const term = searchInput.value.trim();
+        if (term.length < 2) {
+            searchRequestId++;
+            if (activeSearchScript) {
+                activeSearchScript.remove();
+                activeSearchScript = null;
+            }
+            resultsBox.hidden = true;
+            searchStatus.textContent = "Escribí al menos dos letras para buscar canciones.";
+            return;
+        }
+        searchTimer = setTimeout(() => searchSongs(term), 350);
+    });
+
+    clearSearch.addEventListener("click", () => {
+        searchInput.value = "";
+        searchRequestId++;
+        if (activeSearchScript) {
+            activeSearchScript.remove();
+            activeSearchScript = null;
+        }
+        resultsBox.hidden = true;
+        searchStatus.textContent = "Escribí al menos dos letras para buscar canciones.";
+        searchInput.focus();
+    });
+
+    manualToggle.addEventListener("click", () => {
+        manualForm.hidden = !manualForm.hidden;
+        if (!manualForm.hidden) manualTitle.focus();
+    });
+
+    manualForm.addEventListener("submit", async event => {
+        event.preventDefault();
+        await addSong({
+            title: manualTitle.value,
+            artist: manualArtist.value
+        });
+        if (!actionMessage.classList.contains("is-error")) manualForm.reset();
+    });
+
+    loadSongRanking(true);
+    // Actualiza el ranking compartido aunque otro invitado agregue o vote.
+    setInterval(() => loadSongRanking(false), 12000);
+})();

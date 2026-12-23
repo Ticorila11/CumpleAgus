@@ -817,3 +817,327 @@ body.welcome-active {
     }
 }
 
+
+
+/* =========================================
+   PLAYLIST COLABORATIVA - AZUL DE GALA
+========================================= */
+.music-request-section {
+    position: relative;
+    overflow: hidden;
+    padding: 105px 20px;
+    background: radial-gradient(ellipse at 50% 15%, #193963 0%, #0b2045 55%, #050f22 100%);
+}
+.music-request-section::before {
+    content: "";
+    position: absolute;
+    inset: 16px;
+    border: 1px solid #c7d6e833;
+    pointer-events: none;
+}
+.music-request-container {
+    position: relative;
+    z-index: 1;
+    width: min(100%, 760px);
+    margin: auto;
+}
+.music-request-heading { text-align: center; }
+.music-request-star { color: var(--gold); font-size: 43px; margin: 17px 0 8px; }
+.music-request-heading h2 {
+    font: 400 clamp(39px, 7vw, 58px)/1.05 var(--serif);
+    margin: 12px 0 18px;
+}
+.music-request-heading h2 em { color: #c7d9ef; }
+.music-request-heading p {
+    max-width: 550px;
+    margin: 0 auto;
+    color: #b9cce4;
+    font-size: 13px;
+    line-height: 1.85;
+}
+.music-search-wrap {
+    position: relative;
+    margin: 42px auto 65px;
+    max-width: 690px;
+}
+.music-search-label {
+    display: block;
+    margin: 0 0 10px 5px;
+    color: #c7d6e8;
+    font-size: 8px;
+    letter-spacing: 2.5px;
+    text-align: left;
+}
+.music-search-box {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    min-height: 62px;
+    padding: 0 19px;
+    border: 1px solid #c7d6e899;
+    border-radius: 40px;
+    background: #07152f9c;
+    box-shadow: 0 0 0 4px #c7d6e80b, 0 12px 35px #0003;
+}
+.music-search-box > span { color: #c7d6e8; font: 30px var(--sans); }
+.music-search-box input {
+    flex: 1;
+    min-width: 0;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: #f4f8ff;
+    font: 15px var(--sans);
+}
+.music-search-box input::placeholder { color: #9eb1cb; }
+.music-search-box button {
+    border: 0;
+    background: transparent;
+    color: #c7d6e8;
+    font-size: 25px;
+    cursor: pointer;
+}
+.music-search-results {
+    position: relative;
+    z-index: 3;
+    max-height: 390px;
+    overflow-y: auto;
+    margin-top: 12px;
+    border: 1px solid #c7d6e855;
+    background: #0a1b36f5;
+    box-shadow: 0 20px 55px #0008;
+    text-align: left;
+}
+.music-search-results[hidden], .music-manual-form[hidden] { display: none !important; }
+.music-search-result {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 12px 14px;
+    border-bottom: 1px solid #ffffff17;
+}
+.music-search-result:last-child { border-bottom: 0; }
+.music-search-result img, .music-result-placeholder {
+    width: 54px;
+    height: 54px;
+    flex: 0 0 54px;
+    object-fit: cover;
+    border: 1px solid #c7d6e855;
+}
+.music-result-placeholder {
+    display: grid;
+    place-items: center;
+    color: var(--gold);
+    background: #ffffff0c;
+    font-size: 22px;
+}
+.music-result-info { flex: 1; min-width: 0; }
+.music-result-info strong {
+    display: block;
+    overflow: hidden;
+    color: #f0f5fc;
+    font: 600 14px var(--sans);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.music-result-info span {
+    display: block;
+    margin-top: 4px;
+    color: #aebfd4;
+    font-size: 11px;
+}
+.music-add-button, .music-vote-button {
+    flex: none;
+    min-height: 39px;
+    padding: 0 15px;
+    border: 1px solid #d9c49b88;
+    border-radius: 30px;
+    background: linear-gradient(110deg, #e8f1fb, #b9cde5);
+    color: #102747;
+    font-size: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: .25s ease;
+}
+.music-add-button:hover, .music-vote-button:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 7px 20px #a9c9ed25;
+}
+.music-add-button:disabled, .music-vote-button:disabled {
+    opacity: .55;
+    cursor: default;
+}
+.music-status, .music-action-message {
+    min-height: 18px;
+    margin: 12px 5px 0;
+    color: #aebfd4;
+    font-size: 11px;
+    text-align: left;
+}
+.music-manual-toggle {
+    display: block;
+    margin: 12px auto 0;
+    border: 0;
+    background: transparent;
+    color: #b9cce4;
+    font: 13px var(--sans);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    cursor: pointer;
+}
+.music-manual-toggle span { color: #e7d8b5; }
+.music-manual-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr auto;
+    gap: 9px;
+    margin-top: 17px;
+}
+.music-manual-form input {
+    min-width: 0;
+    min-height: 45px;
+    padding: 0 13px;
+    border: 1px solid #c7d6e866;
+    background: #ffffff0c;
+    color: #fff;
+    outline: none;
+    font: 12px var(--sans);
+}
+.music-manual-form input::placeholder { color: #a9bbd2; }
+.music-action-button {
+    min-height: 45px;
+    padding: 0 14px;
+    border: 1px solid #d9c49b88;
+    background: #d9c49b18;
+    color: #f0e4c9;
+    font-size: 9px;
+    letter-spacing: 1px;
+    cursor: pointer;
+}
+.music-list-heading {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 18px;
+    text-align: left;
+}
+.music-list-heading h3 {
+    margin: 9px 0 0;
+    color: #edf4fc;
+    font: 400 34px/1 var(--serif);
+}
+.music-live-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: #aebfd4;
+    font-size: 8px;
+    letter-spacing: 1.5px;
+    white-space: nowrap;
+}
+.music-live-label i {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #8bd6ae;
+    box-shadow: 0 0 10px #8bd6ae88;
+}
+.song-ranking {
+    border: 1px solid #c7d6e855;
+    background: linear-gradient(145deg, #ffffff0d, #ffffff04);
+    box-shadow: 0 20px 60px #0003;
+}
+.song-rank-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 13px 16px;
+    border-bottom: 1px solid #ffffff17;
+}
+.song-rank-item:last-child { border-bottom: 0; }
+.song-rank-number {
+    width: 22px;
+    flex: 0 0 22px;
+    color: #d9c49b;
+    font: 22px var(--serif);
+    text-align: center;
+}
+.song-rank-item:first-child .song-rank-number { font-size: 27px; }
+.song-rank-art, .song-rank-placeholder {
+    width: 54px;
+    height: 54px;
+    flex: 0 0 54px;
+    object-fit: cover;
+    border: 1px solid #c7d6e855;
+}
+.song-rank-placeholder {
+    display: grid;
+    place-items: center;
+    color: var(--gold);
+    background: #ffffff0c;
+    font-size: 22px;
+}
+.song-rank-info { flex: 1; min-width: 0; text-align: left; }
+.song-rank-info strong {
+    display: block;
+    overflow-wrap: anywhere;
+    color: #f0f5fc;
+    font: 600 14px var(--sans);
+}
+.song-rank-info span {
+    display: block;
+    margin-top: 4px;
+    color: #aebfd4;
+    font-size: 11px;
+}
+.music-vote-button {
+    min-width: 86px;
+    border-color: #d9c49b77;
+    background: #ffffff0b;
+    color: #e8d8b6;
+}
+.music-vote-button.is-voted {
+    border-color: #d9c49b99;
+    background: #d9c49b20;
+    color: #e7d8b5;
+}
+.music-vote-count {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    margin-right: 9px;
+    color: #e7d8b5;
+    font: 18px var(--serif);
+    white-space: nowrap;
+}
+.music-empty {
+    padding: 28px 15px;
+    color: #b9cce4;
+    font-size: 12px;
+    text-align: center;
+}
+.music-ranking-note {
+    margin: 17px auto 0;
+    color: #91a8c5;
+    font-size: 10px;
+    line-height: 1.7;
+    text-align: center;
+}
+@media(max-width: 600px) {
+    .music-request-section { padding: 78px 18px; }
+    .music-search-wrap { margin: 32px auto 50px; }
+    .music-search-box { min-height: 56px; padding: 0 15px; }
+    .music-search-box input { font-size: 13px; }
+    .music-search-result { gap: 9px; padding: 10px; }
+    .music-search-result img, .music-result-placeholder { width: 45px; height: 45px; flex-basis: 45px; }
+    .music-result-info strong { font-size: 12px; }
+    .music-add-button { min-height: 35px; padding: 0 10px; font-size: 9px; }
+    .music-manual-form { grid-template-columns: 1fr; }
+    .music-list-heading h3 { font-size: 29px; }
+    .song-rank-item { gap: 9px; padding: 11px 9px; }
+    .song-rank-art, .song-rank-placeholder { width: 44px; height: 44px; flex-basis: 44px; }
+    .song-rank-info strong { font-size: 12px; }
+    .song-rank-info span { font-size: 10px; }
+    .music-vote-count { margin-right: 2px; font-size: 16px; }
+    .music-vote-button { min-width: 65px; min-height: 35px; padding: 0 8px; font-size: 9px; }
+}

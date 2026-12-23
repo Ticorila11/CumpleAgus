@@ -266,6 +266,54 @@
 <!-- FIN TRIVIA -->
 
 
+
+<!-- =====================================
+     PLAYLIST COLABORATIVA
+===================================== -->
+<section class="music-request-section section" id="playlist">
+  <div class="music-request-container">
+    <div class="music-request-heading">
+      <span class="section-kicker">LA BANDA SONORA DE ESTA NOCHE</span>
+      <div class="music-request-star">♫</div>
+      <h2>¿Qué no puede <em>faltar?</em></h2>
+      <p>Buscá tus canciones favoritas y sumalas a la playlist. También podés votar las que quieras escuchar.</p>
+    </div>
+
+    <div class="music-search-wrap">
+      <label class="music-search-label" for="songSearch">BUSCÁ UNA CANCIÓN O ARTISTA</label>
+      <div class="music-search-box">
+        <span aria-hidden="true">⌕</span>
+        <input id="songSearch" type="search" placeholder="Ej. Minero, Bad Bunny..." autocomplete="off">
+        <button id="clearSongSearch" type="button" aria-label="Limpiar búsqueda">×</button>
+      </div>
+      <div id="songSearchResults" class="music-search-results" hidden></div>
+      <p id="songSearchStatus" class="music-status" aria-live="polite">Escribí al menos dos letras para buscar canciones.</p>
+      <button class="music-manual-toggle" id="showManualSong" type="button">¿No encontrás la canción? <span>Proponela manualmente ↗</span></button>
+
+      <form id="manualSongForm" class="music-manual-form" hidden>
+        <input id="manualSongTitle" type="text" maxlength="120" placeholder="Nombre de la canción" required>
+        <input id="manualSongArtist" type="text" maxlength="100" placeholder="Artista" required>
+        <button class="music-action-button" type="submit">AGREGAR CANCIÓN</button>
+      </form>
+      <p id="musicActionMessage" class="music-action-message" aria-live="polite"></p>
+    </div>
+
+    <div class="music-list-heading">
+      <div>
+        <span class="section-kicker">LAS MÁS PEDIDAS</span>
+        <h3>La playlist de los 15</h3>
+      </div>
+      <span class="music-live-label"><i></i> COMPARTIDA</span>
+    </div>
+
+    <div id="songRanking" class="song-ranking" aria-live="polite">
+      <p class="music-empty">Cargando canciones...</p>
+    </div>
+    <p class="music-ranking-note">Podés votar todas las canciones que quieras, una sola vez por canción desde este navegador.</p>
+  </div>
+</section>
+<!-- FIN PLAYLIST COLABORATIVA -->
+
     <section class="details section" id="evento">
       <div class="section-kicker reveal">AGENDÁ LA FECHA</div>
       <h2 class="section-title reveal">La celebración</h2>

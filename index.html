@@ -22,6 +22,8 @@
 </head>
 <body>
 
+<div class="ambient" aria-hidden="true"><div class="ambient__glow"></div><div id="stars"></div></div>
+
 <!-- PANTALLA DE BIENVENIDA -->
 <div class="welcome-screen" id="welcomeScreen">
     <div class="welcome-stars"></div>
@@ -58,7 +60,6 @@
 </div>
 <!-- FIN PANTALLA DE BIENVENIDA -->
 
-  <div class="ambient" aria-hidden="true"><div class="ambient__glow"></div><div id="stars"></div></div>
   <header class="topbar">
     <a class="monogram" href="#inicio" aria-label="Volver al inicio">15<span>✦</span></a>
     <button class="music-toggle" id="musicToggle" type="button" aria-label="Reproducir música">
@@ -68,25 +69,18 @@
 
   <main>
 
-    <section class="hero" id="inicio">
-      <div class="hero__ornament hero__ornament--left" aria-hidden="true"></div>
-      <div class="hero__ornament hero__ornament--right" aria-hidden="true"></div>
-      <div class="hero__content">
-        <p class="eyebrow reveal">UNA NOCHE · UN SUEÑO · MIS QUINCE</p>
-        <div class="hero__portrait-wrap reveal">
-          <div class="hero__portrait-frame">
-            <img id="coverPhoto" src="images/portada.jpg" alt="Retrato de la quinceañera" onerror="this.style.display='none';this.parentElement.classList.add('photo-placeholder')">
-            <span class="portrait-placeholder">TU<br>FOTO</span>
-          </div>
-          <span class="orbit orbit--one"></span><span class="orbit orbit--two"></span>
-        </div>
-        <p class="hero__pretitle reveal">Con mucha ilusión te invito a celebrar</p>
-        <div class="hero__number reveal" aria-label="15 años">15</div>
-        <h1 class="hero__name reveal" id="heroName">Nombre de la quinceañera</h1>
-        <p class="hero__date reveal" id="heroDate">SÁBADO · 01 DE ENERO · 2027</p>
-        <p class="hero__message reveal">Hay momentos que merecen ser soñados...<br>y este es uno de ellos.<br><br>Te invito a compartir conmigo<br>una noche mágica e inolvidable.</p>
-        <div class="hero__scroll">DESLIZÁ PARA DESCUBRIR <span></span></div>
+    <section class="hero" id="inicio" aria-label="Portada de los quince años de Agustina">
+      <div class="hero__background" aria-hidden="true">
+        <img id="coverPhoto" src="images/portada.jpg" alt="" fetchpriority="high">
       </div>
+      <div class="hero__content">
+        <p class="hero__eyebrow">MIS XV</p>
+        <h1 class="hero__name" id="heroName">Agustina</h1>
+        <p class="hero__date" id="heroDate"></p>
+      </div>
+      <a class="hero__scroll" href="#bienvenida" aria-label="Deslizar para continuar">
+        <span class="hero__scroll-chevron">⌄</span>
+      </a>
     </section>
 
     <section class="intro section" id="bienvenida">
@@ -94,32 +88,6 @@
       <h2 class="section-title reveal">Una noche que<br><em>quiero compartir</em></h2>
       <p class="intro__copy reveal">Quince años de sueños, aprendizajes y momentos inolvidables. Me encantaría que formes parte de esta noche tan especial y que juntos creemos recuerdos para toda la vida.</p>
       <div class="ornamental-line reveal"><span>✧</span></div>
-    </section>
-
-    <section class="gallery section">
-      <div class="section-kicker reveal">MIS RECUERDOS FAVORITOS</div>
-      <h2 class="section-title reveal">Un poquito <em>de mí</em></h2>
-      <p class="section-subtitle reveal">Cada imagen guarda una historia. Gracias por ser parte de la mía.</p>
-      <div class="gallery-shell reveal">
-        <button class="gallery-arrow gallery-arrow--prev" id="prevPhoto" aria-label="Foto anterior">‹</button>
-        <div class="gallery-viewport" id="galleryViewport">
-          <div class="gallery-track" id="galleryTrack"></div>
-        </div>
-        <button class="gallery-arrow gallery-arrow--next" id="nextPhoto" aria-label="Foto siguiente">›</button>
-      </div>
-      <div class="gallery-dots" id="galleryDots" aria-label="Elegir fotografía"></div>
-      <p class="gallery-hint">DESLIZÁ PARA VER MÁS <span>↔</span></p>
-    </section>
-
- <section class="countdown-section section">
-      <div class="section-kicker reveal">LA CUENTA REGRESIVA COMENZÓ</div>
-      <h2 class="section-title reveal">Falta muy <em>poquito</em></h2>
-      <div class="countdown reveal" aria-live="off">
-        <div class="count-unit"><strong id="days">000</strong><span>DÍAS</span></div><i></i>
-        <div class="count-unit"><strong id="hours">00</strong><span>HORAS</span></div><i></i>
-        <div class="count-unit"><strong id="minutes">00</strong><span>MINUTOS</span></div><i></i>
-        <div class="count-unit"><strong id="seconds">00</strong><span>SEGUNDOS</span></div>
-      </div>
     </section>
 
 
@@ -314,6 +282,17 @@
 </section>
 <!-- FIN PLAYLIST COLABORATIVA -->
 
+ <section class="countdown-section section">
+      <div class="section-kicker reveal">LA CUENTA REGRESIVA COMENZÓ</div>
+      <h2 class="section-title reveal">Falta muy <em>poquito</em></h2>
+      <div class="countdown reveal" aria-live="off">
+        <div class="count-unit"><strong id="days">000</strong><span>DÍAS</span></div><i></i>
+        <div class="count-unit"><strong id="hours">00</strong><span>HORAS</span></div><i></i>
+        <div class="count-unit"><strong id="minutes">00</strong><span>MINUTOS</span></div><i></i>
+        <div class="count-unit"><strong id="seconds">00</strong><span>SEGUNDOS</span></div>
+      </div>
+    </section>
+
     <section class="details section" id="evento">
       <div class="section-kicker reveal">AGENDÁ LA FECHA</div>
       <h2 class="section-title reveal">La celebración</h2>
@@ -334,6 +313,16 @@
         <a class="button button--outline" id="mapsLink" href="#" target="_blank" rel="noopener">Cómo llegar <span>↗</span></a>
       </div>
     </section>
+<div class="section-kicker reveal gift-intro-text">
+    TU PRESENCIA ES MI MEJOR REGALO
+    <br>
+    pero si deseás regalarme algo, podés colaborar con mis sueños y anhelos ✨
+    <br>
+    ¡Muchas gracias!
+</div>
+<button type="button" class="gift-open-button" id="openGiftModal">
+    ♡ HACER UN REGALO
+</button>
 
 <!-- POPUP DE DRESS CODE -->
 <div class="dress-modal" id="dressModal" aria-hidden="true">
@@ -393,9 +382,68 @@
 </div>
 <!-- FIN POPUP -->
 
+<!-- POPUP DE REGALOS -->
+<div class="gift-modal" id="giftModal">
+    <div class="gift-modal-overlay" id="closeGiftOverlay"></div>
+
+    <div class="gift-modal-content">
+
+        <button class="gift-modal-close" id="closeGiftModal"
+                type="button" aria-label="Cerrar">
+            ×
+        </button>
+
+        <h2>Datos Bancarios</h2>
+
+        <div class="gift-bank-info">
+
+            <p>
+                Nombre del titular:
+                <span id="giftHolder">Nombre Apellido</span>
+            </p>
+
+            <p>
+                CBU:
+                <span id="giftCbu">0000000000000000000000</span>
+                <button class="gift-copy-button"
+                        type="button"
+                        data-copy="giftCbu">
+                    ▢ Copiar
+                </button>
+            </p>
+
+            <p>
+                Alias:
+                <span id="giftAlias">alias.ejemplo</span>
+                <button class="gift-copy-button"
+                        type="button"
+                        data-copy="giftAlias">
+                    ▢ Copiar
+                </button>
+            </p>
+
+            <p>
+                DNI:
+                <span id="giftDni">00000000</span>
+            </p>
+
+            <p id="giftBank">Nombre del banco</p>
+
+        </div>
+
+        <h2 class="gift-mailbox-title">Buzón de regalos</h2>
+
+        <p class="gift-mailbox-text">
+            Si deseás hacer tu regalo personalmente,
+            el día del evento habrá un buzón para dejar obsequios.
+        </p>
+
+    </div>
+</div>
+<!-- FIN POPUP DE REGALOS -->
+
     <section class="rsvp section" id="confirmar">
       <div class="rsvp__sparkle">✧</div>
-      <div class="section-kicker reveal">TU PRESENCIA ES MI MEJOR REGALO</div>
       <h2 class="section-title reveal">¿Me acompañás<br><em>en esta noche?</em></h2>
       <p class="rsvp__copy reveal">Me haría muy feliz compartir este momento con vos. Por favor, confirmá tu asistencia.</p>
       <a class="button button--whatsapp reveal" id="whatsappLink" href="#" target="_blank" rel="noopener"><span class="wa-mark">◉</span> Confirmar asistencia</a>

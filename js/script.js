@@ -11,26 +11,17 @@ const CONFIG = {
   dressCode: "Elegante Sport",
   coloresRecomendados: [
     { hex: "#000000", nombre: "Negro" },
-    { hex: "#78288C", nombre: "Violeta" },
-    { hex: "#FF007F", nombre: "Rosa" },
-    { hex: "#008F39", nombre: "Verde" },
-    { hex: "#895129", nombre: "Marron" },
+    { hex: "#808000", nombre: "Amarillo" },
+    { hex: "#800040", nombre: "Rosa" },
+    { hex: "#408000", nombre: "Verde" },
+    { hex: "#804000", nombre: "Marron" },
     { hex: "#FFFFFF", nombre: "Blanco" }
   ],
   colorExclusivo: "#000080",
   whatsapp: "5491125732900",        // Argentina: 549 + característica + número, sin + ni espacios
   mensajeWhatsApp: "¡Hola! Confirmo mi asistencia a los 15 años de Agus. ¡Muchas gracias por la invitación! ❤️",
-  fotos: [
-    "images/foto1.jpg",
-    "images/foto2.jpg",
-    "images/foto3.jpg",
-    "images/foto4.jpg",
-    "images/foto5.jpg"
-  ],
   portada: "images/portada.jpg",
   musica: "audio/cancion.mp3",
-  autoplayCarrusel: true,
-  intervaloCarrusel: 4500
 };
 
 /* No hace falta editar debajo de esta línea. */
@@ -116,65 +107,7 @@ document.addEventListener("keydown", (event) => {
 
 $("reservedSwatch").style.background = CONFIG.colorExclusivo;
 
-/* Galería: admite fotos que todavía no fueron cargadas sin romper el diseño. */
-const track = $("galleryTrack");
-const dots = $("galleryDots");
-let currentSlide = 0;
-let carouselTimer = null;
-const slides = CONFIG.fotos.map((src, index) => {
-  const slide = document.createElement("div");
-  slide.className = "gallery-slide";
-  const frame = document.createElement("div");
-  frame.className = "gallery-photo";
-  const img = document.createElement("img");
-  img.src = src;
-  img.alt = `Fotografía ${index + 1} de ${CONFIG.nombre}`;
-  img.loading = index === 0 ? "eager" : "lazy";
-  img.onerror = () => {
-    img.remove();
-    const fallback = document.createElement("div");
-    fallback.className = "gallery-fallback";
-    fallback.textContent = `Fotografía ${index + 1}`;
-    frame.append(fallback);
-  };
-  frame.append(img);
-  slide.append(frame);
-  track.append(slide);
-  const dot = document.createElement("button");
-  dot.className = "gallery-dot";
-  dot.type = "button";
-  dot.setAttribute("aria-label", `Ver fotografía ${index + 1}`);
-  dot.addEventListener("click", () => goTo(index));
-  dots.append(dot);
-  return slide;
-});
-function goTo(index) {
-  if (!slides.length) return;
-  currentSlide = (index + slides.length) % slides.length;
-  track.style.transform = `translateX(-${currentSlide * 100}%)`;
-  slides.forEach((slide, i) => slide.classList.toggle("active", i === currentSlide));
-  [...dots.children].forEach((dot, i) => dot.classList.toggle("active", i === currentSlide));
-}
-$("prevPhoto").addEventListener("click", () => goTo(currentSlide - 1));
-$("nextPhoto").addEventListener("click", () => goTo(currentSlide + 1));
-goTo(0);
-function stopCarousel(){ if(carouselTimer) clearInterval(carouselTimer); carouselTimer = null; }
-function startCarousel(){
-  stopCarousel();
-  if(CONFIG.autoplayCarrusel && slides.length > 1 && !matchMedia("(prefers-reduced-motion: reduce)").matches)
-    carouselTimer = setInterval(() => goTo(currentSlide + 1), CONFIG.intervaloCarrusel);
-}
-startCarousel();
-$("galleryViewport").addEventListener("mouseenter", stopCarousel);
-$("galleryViewport").addEventListener("mouseleave", startCarousel);
-$("galleryViewport").addEventListener("touchstart", stopCarousel, {passive:true});
-$("galleryViewport").addEventListener("touchend", startCarousel, {passive:true});
-let touchStartX = 0;
-$("galleryViewport").addEventListener("touchstart", e => touchStartX = e.changedTouches[0].screenX, {passive:true});
-$("galleryViewport").addEventListener("touchend", e => {
-  const delta = e.changedTouches[0].screenX - touchStartX;
-  if (Math.abs(delta) > 45) goTo(currentSlide + (delta < 0 ? 1 : -1));
-}, {passive:true});
+/* La galería de fotos fue retirada: la invitación comienza con la portada fotográfica. */
 
 /* Cuenta regresiva */
 function updateCountdown() {
@@ -195,7 +128,6 @@ function updateCountdown() {
 updateCountdown();
 setInterval(updateCountdown, 1000);
 
-/* Música: comienza únicamente cuando el invitado toca el control. */
 
 /* =========================================
    BIENVENIDA + INICIO DE MÚSICA
@@ -237,7 +169,7 @@ musicToggle.addEventListener("click", async () => {
             musicToggle.setAttribute("aria-label", "Pausar música");
         } else {
             audio.pause();
-            musicLabel.textContent = "CANCIÓN";
+            musicLabel.textContent = "Música";
             musicToggle.setAttribute("aria-label", "Reproducir música");
         }
     } catch (error) {
@@ -976,4 +908,61 @@ loadTriviaRanking();
     loadSongRanking(true);
     // Actualiza el ranking compartido aunque otro invitado agregue o vote.
     setInterval(() => loadSongRanking(false), 12000);
+})();
+
+/* =================================
+   POPUP DE REGALOS
+================================= */
+
+(() => {
+    const modal = document.getElementById("giftModal");
+
+    if (!modal) return;
+
+    const openButton = document.getElementById("openGiftModal");
+    const closeButton = document.getElementById("closeGiftModal");
+    const overlay = document.getElementById("closeGiftOverlay");
+
+    function openGift() {
+        modal.classList.add("active");
+        document.body.style.overflow = "hidden";
+    }
+
+    function closeGift() {
+        modal.classList.remove("active");
+        document.body.style.overflow = "";
+    }
+
+    openButton?.addEventListener("click", openGift);
+    closeButton?.addEventListener("click", closeGift);
+    overlay?.addEventListener("click", closeGift);
+
+    document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") closeGift();
+    });
+
+    document.querySelectorAll(".gift-copy-button").forEach(button => {
+        button.addEventListener("click", async () => {
+            const element = document.getElementById(button.dataset.copy);
+
+            if (!element) return;
+
+            const originalText = button.textContent;
+
+            try {
+                await navigator.clipboard.writeText(element.textContent.trim());
+                button.textContent = "✓ Copiado";
+
+                setTimeout(() => {
+                    button.textContent = originalText;
+                }, 1800);
+
+            } catch (error) {
+                button.textContent = "No se pudo copiar";
+                setTimeout(() => {
+                    button.textContent = originalText;
+                }, 1800);
+            }
+        });
+    });
 })();

@@ -987,7 +987,7 @@
     font: 400 clamp(58px, 11vw, 105px)/1 var(--serif);
     letter-spacing: 1px;
     text-shadow: 0 3px 28px #0009;
-    animation: namePulse 3.5s ease-in-out infinite;
+    animation: namePulse 1s ease-in-out infinite;
     will-change: opacity, transform;
 }
 @keyframes namePulse {

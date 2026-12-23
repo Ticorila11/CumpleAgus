@@ -1257,46 +1257,78 @@ body.welcome-active {
     position: fixed;
     inset: 0;
     z-index: 99999;
-    display: none;
+
+    display: flex;
     align-items: center;
     justify-content: center;
+
     padding: 20px;
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transition: opacity .4s ease, visibility .4s ease;
 }
 
 .gift-modal.active {
-    display: flex;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
 }
-
 .gift-modal-overlay {
     position: absolute;
     inset: 0;
-    background: rgba(5, 18, 42, .72);
-    backdrop-filter: blur(6px);
+    background: #020918dd;
+    backdrop-filter: blur(12px);
 }
 
 .gift-modal-content {
     position: relative;
     z-index: 1;
+
     width: min(100%, 760px);
     max-height: 90vh;
     overflow-y: auto;
+
     padding: 45px 40px;
-    border-radius: 22px;
-    radial-gradient(ellipse at top, #244875 0%, #102747 45%, #08172f 100%);
+
+    border: 1px solid #c7d6e877;
+
+    background:
+        radial-gradient(
+            ellipse at top,
+            #244875 0%,
+            #102747 45%,
+            #08172f 100%
+        );
+
     color: #edf4fc;
-    box-shadow: 0 20px 70px #0002;
-    animation: giftModalAppear .35s ease;
+
+    box-shadow: 0 30px 100px #0009;
+
+    transform: translateY(25px) scale(.97);
+    transition: transform .4s ease;
+}
+
+.gift-modal.active .gift-modal-content {
+    transform: translateY(0) scale(1);
 }
 
 .gift-modal-close {
     position: absolute;
-    top: 17px;
-    right: 22px;
-    border: none;
-    background: transparent;
-    color: #555;
-    font-size: 30px;
-    font-weight: 300;
+    top: 12px;
+    right: 17px;
+
+    width: 38px;
+    height: 38px;
+
+    border: 1px solid #ffffff40;
+    border-radius: 50%;
+    background: #ffffff0b;
+
+    color: #edf4fc;
+    font-size: 25px;
     cursor: pointer;
 }
 

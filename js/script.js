@@ -34,10 +34,8 @@ const longDate = (d) => `${d.getDate()} de ${months[d.getMonth()]} de ${d.getFul
 const upperDate = (d) => `${weekdays[d.getDay()]} · ${pad(d.getDate())} DE ${months[d.getMonth()].toUpperCase()} · ${d.getFullYear()}`;
 
 document.title = `Mis 15 | ${CONFIG.nombre}`;
-$("heroName").textContent = CONFIG.nombre;
 $("footerName").textContent = CONFIG.nombre;
 $("footerYear").textContent = dateObj.getFullYear();
-$("heroDate").textContent = upperDate(dateObj);
 $("eventDate").textContent = longDate(dateObj);
 $("eventTime").textContent = `${CONFIG.hora} hs`;
 $("eventVenue").textContent = CONFIG.salon;

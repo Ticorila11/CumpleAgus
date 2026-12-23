@@ -294,8 +294,7 @@
     position: relative;
     overflow: hidden;
     padding: 100px 20px;
-    background:
-        radial-gradient(ellipse at 50% 20%, #193963 0%, #0b2045 55%, #050f22 100%);
+   
     color: #edf4fc;
 }
 
@@ -624,7 +623,7 @@
     position: relative;
     overflow: hidden;
     padding: 105px 20px;
-    background: radial-gradient(ellipse at 50% 15%, #193963 0%, #0b2045 55%, #050f22 100%);
+    
 }
 .music-request-section::before {
     content: "";
